@@ -1,6 +1,6 @@
 import css from "./not-found.module.css";
 import { Metadata } from "next";
-const baseUrl = process.env.BASE_URL;
+import { BASE_URL } from "@/constants";
 
 export default function NotFound() {
   return (
@@ -14,12 +14,12 @@ export default function NotFound() {
 }
 
 export const metadata: Metadata = {
-  title: "404 | Page Not Found",
-  description: "This page doesn'n exist",
+  title: "404 - Page not found | NoteHub",
+  description: "Sorry, the page you are looking for does not exist.",
   openGraph: {
-    title: "404 | Page Not Found",
-    description: "This page doesn'n exist",
-    url: baseUrl,
+    title: "404 - Page not found | NoteHub",
+    description: "Sorry, the page you are looking for does not exist.",
+    url: BASE_URL,
     images: [
       {
         url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",

@@ -1,4 +1,4 @@
-import { getNoteById } from "@/lib/api";
+import { fetchNoteById } from "@/lib/api";
 import {
   dehydrate,
   HydrationBoundary,
@@ -6,7 +6,7 @@ import {
 } from "@tanstack/react-query";
 import NoteDetailsClient from "./NoteDetails.client";
 import { Metadata } from "next";
-const baseUrl = process.env.BASE_URL;
+import { BASE_URL } from "@/constants";
 
 interface NotePageProps {
   params: Promise<{ id: string }>;
@@ -16,7 +16,7 @@ export async function generateMetadata({
   params,
 }: NotePageProps): Promise<Metadata> {
   const { id } = await params;
-  const note = await getNoteById(id);
+  const note = await fetchNoteById(id);
   const title = `Note: ${note.title}`;
   const content = note.content.trim();
   const description = content
@@ -30,7 +30,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `${baseUrl}notes/${id}`,
+      url: `${BASE_URL}notes/${id}`,
       images: [
         {
           url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
@@ -49,7 +49,7 @@ const NoteDetails = async ({ params }: NotePageProps) => {
 
   await queryClient.prefetchQuery({
     queryKey: ["note", id],
-    queryFn: () => getNoteById(id),
+    queryFn: () => fetchNoteById(id),
   });
 
   const dehydratedState = dehydrate(queryClient);

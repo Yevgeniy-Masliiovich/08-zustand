@@ -1,14 +1,13 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
-import { getNotes } from "@/lib/api";
+import { fetchNotes } from "@/lib/api";
 import NotesClient from "./Notes.client";
-import { QUERY_KEY_NOTES } from "@/constants";
+import { QUERY_KEY_NOTES, BASE_URL } from "@/constants";
 import {
   dehydrate,
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-const baseUrl = process.env.BASE_URL;
 
 interface NoteFilterProps {
   params: Promise<{ slug: string[] }>;
@@ -28,7 +27,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `${baseUrl}notes/filter/${tag}`,
+      url: `${BASE_URL}notes/filter/${tag}`,
       images: [
         {
           url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
@@ -48,7 +47,7 @@ async function NotesData({ params }: NoteFilterProps) {
 
   await queryClient.prefetchQuery({
     queryKey: [QUERY_KEY_NOTES, "", 1, tag],
-    queryFn: () => getNotes("", 1, tag),
+    queryFn: () => fetchNotes("", 1, tag),
   });
 
   return (

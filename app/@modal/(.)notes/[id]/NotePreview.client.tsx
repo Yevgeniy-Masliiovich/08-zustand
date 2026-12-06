@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import css from "./NotePreview.module.css";
 import cssModal from "./Modal.module.css";
 import { useQuery } from "@tanstack/react-query";
-import { getNoteById } from "@/lib/api";
+import { fetchNoteById } from "@/lib/api";
 import Loader from "@/app/loading";
 
 type NotePreviewProps = {
@@ -30,7 +30,7 @@ const Modal = ({ children }: { children: React.ReactNode }) => {
 const NotePreviewClient = ({ id }: NotePreviewProps) => {
   const { data: note, isLoading } = useQuery({
     queryKey: ["note", id],
-    queryFn: () => getNoteById(id),
+    queryFn: () => fetchNoteById(id),
     placeholderData: (prev) => prev,
     refetchOnMount: false,
   });

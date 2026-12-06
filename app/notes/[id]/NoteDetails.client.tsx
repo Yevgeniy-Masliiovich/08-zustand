@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import { getNoteById } from "@/lib/api";
+import { fetchNoteById } from "@/lib/api";
 
 import css from "./NoteDetails.page.module.css";
 import Loader from "@/app/loading";
@@ -22,7 +22,7 @@ function NoteContent({ noteId }: { noteId: string }) {
     error,
   } = useQuery({
     queryKey: ["note", noteId],
-    queryFn: () => getNoteById(noteId),
+    queryFn: () => fetchNoteById(noteId),
     refetchOnMount: false,
   });
 

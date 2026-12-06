@@ -22,3 +22,8 @@ export interface CreateNoteFormValues {
   content: string;
   tag: TagsType;
 }
+
+export interface NotesResponse {
+  notes: Note[];
+  totalPages: number;
+}

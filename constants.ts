@@ -7,3 +7,5 @@ export const TAGS = [
 ] as const;
 
 export const QUERY_KEY_NOTES = "notes";
+
+export const BASE_URL = "https://08-zustand-six-mauve.vercel.app/";
